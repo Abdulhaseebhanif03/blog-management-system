@@ -7,43 +7,70 @@
 
     <div class="py-6">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-
-                @if(session('success'))
-                    <p class="text-green-600 mb-4">{{ session('success') }}</p>
-                @endif
-
-                <table class="w-full border-collapse border border-gray-300">
+            <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-6">
+                <table class="table-auto w-full border">
                     <thead>
-                        <tr class="bg-gray-200">
-                            <th class="border px-4 py-2">Name</th>
-                            <th class="border px-4 py-2">Email</th>
-                            <th class="border px-4 py-2">Role</th>
-                            <th class="border px-4 py-2">Assign Role</th>
+                        <tr>
+                            <th class="px-4 py-2 border">Name</th>
+                            <th class="px-4 py-2 border">Email</th>
+                            <th class="px-4 py-2 border">Roles</th>
+                            <th class="px-4 py-2 border">Approval</th>
+                            <th class="px-4 py-2 border">Assign Role</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($users as $user)
-                        <tr>
-                            <td class="border px-4 py-2">{{ $user->name }}</td>
-                            <td class="border px-4 py-2">{{ $user->email }}</td>
-                            <td class="border px-4 py-2">{{ implode(', ', $user->getRoleNames()->toArray()) }}</td>
-                            <td class="border px-4 py-2">
-                                <form action="{{ route('admin.users.assignRole', $user) }}" method="POST">
-                                    @csrf
-                                    <select name="role" class="border rounded px-2 py-1">
-                                        @foreach($roles as $role)
-                                            <option value="{{ $role->name }}">{{ ucfirst($role->name) }}</option>
-                                        @endforeach
-                                    </select>
-                                    <button type="submit" style="background:black" class="bg-blue-500 text-white px-2 py-1 rounded"> Assign</button>
-                                </form>
-                            </td>
-                        </tr>
+                            <tr>
+                                <td class="border px-4 py-2">{{ $user->name }}</td>
+                                <td class="border px-4 py-2">{{ $user->email }}</td>
+                                <td class="border px-4 py-2">
+                                    {{ implode(', ', $user->getRoleNames()->toArray()) }}
+                                </td>
+
+                                {{-- ✅ Approval Status + Buttons --}}
+                                <td class="border px-4 py-2">
+                                    @if($user->is_approved === 1)
+                                        <span class="text-green-600 font-bold">✔ Approved</span>
+                                    @elseif($user->is_approved === 0)
+                                        <span class="text-red-600 font-bold">✖ Disapproved</span>
+                                    @else
+                                        {{-- Pending → Show Approve/Disapprove buttons --}}
+                                        <div class="flex gap-2">
+                                            <form action="{{ route('admin.users.approve', $user) }}" method="POST">
+                                                @csrf
+                                                <button type="submit" class="bg-green-500 text-white px-2 py-1 rounded" style="background-color: black; color: white; padding: 0.5rem 1rem; border-radius: 0.25rem; ">
+                                                    Approve
+                                                </button>
+                                            </form>
+
+                                            <form action="{{ route('admin.users.disapprove', $user) }}" method="POST">
+                                                @csrf
+                                                <button type="submit" class="bg-red-500 text-white px-2 py-1 rounded" style="background-color: black; color: white; padding: 0.5rem 1rem; border-radius: 0.25rem; ">
+                                                    Disapprove
+                                                </button>
+                                            </form>
+                                        </div>
+                                    @endif
+                                </td>
+
+                                {{-- ✅ Assign Role Form --}}
+                                <td class="border px-4 py-2">
+                                    <form action="{{ route('admin.users.assignRole', $user) }}" method="POST">
+                                        @csrf
+                                        <select name="role" class="border rounded px-2 py-1">
+                                            @foreach($roles as $role)
+                                                <option value="{{ $role->name }}">{{ ucfirst($role->name) }}</option>
+                                            @endforeach
+                                        </select>
+                                        <button type="submit" class="bg-black text-white px-2 py-1 rounded" style="background-color: black; color: white; padding: 0.5rem 1rem; border-radius: 0.25rem; ">
+                                            Assign
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
                         @endforeach
                     </tbody>
                 </table>
-
             </div>
         </div>
     </div>

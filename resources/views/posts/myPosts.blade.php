@@ -22,7 +22,7 @@
                 <td>{{ ucfirst($post->type) }}</td>
                 <td>{{ $post->is_approved ? '✅' : '❌' }}</td>
                 <td class="space-x-2">
-                    <a href="{{ route('posts.edit', $post) }}" class="bg-blue-500 text-white px-2 py-1 rounded">Edit</a>
+                    <a href="{{ route('posts.edit', $post) }}" class="bg-blue-500 text-white px-2 py-1 rounded" style="background: #000">Edit</a>
                     <form action="{{ route('posts.destroy', $post) }}" method="POST" style="display:inline;">
                         @csrf
                         @method('DELETE')

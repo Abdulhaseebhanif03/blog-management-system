@@ -47,7 +47,7 @@
                     <form action="{{ route('posts.comment', $post) }}" method="POST">
                         @csrf
                         <input type="text" name="comment" placeholder="Add a comment..." class="border p-1 w-2/3">
-                        <button type="submit" class="bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600">Comment</button>
+                        <button type="submit" class="bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600" style="background-color: #000">Comment</button>
                     </form>
 
                     @foreach($post->comments as $comment)

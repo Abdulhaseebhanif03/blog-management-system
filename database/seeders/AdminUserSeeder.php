@@ -14,7 +14,7 @@ class AdminUserSeeder extends Seeder
         $admin = User::firstOrCreate(
             ['email' => 'admin@admin.com'], // unique check
             [
-                'name' => 'admin',
+                'name' => 'Admin',
                 'password' => bcrypt('admin@admin.com'), // password
             ]
         );

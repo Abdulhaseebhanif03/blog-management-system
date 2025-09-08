@@ -5,28 +5,34 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
-    // ✅ Users list show karo
     public function index()
     {
-        $users = User::with('roles')->get();
-        $roles = Role::all();
+        $users = User::all();
+        $roles = \Spatie\Permission\Models\Role::all();
 
         return view('admin.users.index', compact('users', 'roles'));
     }
 
-    // ✅ Role assign/update karo
+public function approve(User $user)
+{
+    $user->update(['is_approved' => true]);
+    return back()->with('success', 'User approved successfully!');
+}
+
+    public function reject(User $user)
+{
+    $user->update(['is_approved' => false]);
+
+    return back()->with('error', 'User has been rejected/blocked.');
+}
+
+
     public function assignRole(Request $request, User $user)
     {
-        $request->validate([
-            'role' => 'required|string|exists:roles,name',
-        ]);
-
-        $user->syncRoles([$request->role]); // old role remove, new role assign
-
-        return back()->with('success', 'Role updated successfully.');
+        $user->syncRoles([$request->role]);
+        return back()->with('success', 'Role assigned successfully!');
     }
 }
