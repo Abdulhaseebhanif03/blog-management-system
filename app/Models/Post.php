@@ -14,7 +14,7 @@ class Post extends Model
         'content',
         'type',      // featured / nonfeatured
         'category',
-        'is_approved',
+        'status',    // pending / approved / deleted
         'user_id',
     ];
 
@@ -24,15 +24,33 @@ class Post extends Model
         return $this->belongsTo(User::class);
     }
 
-    // Comments
+    // ✅ Comments relation
     public function comments()
     {
         return $this->hasMany(Comment::class);
     }
 
-    // Likes
+    // ✅ Likes relation
     public function likes()
     {
         return $this->hasMany(Like::class);
     }
+
+    // ✅ Query scopes for filters
+   public function scopeApproved($query)
+{
+    return $query->where('status', 'approved');
 }
+
+public function scopePending($query)
+{
+    return $query->where('status', 'pending');
+}
+
+public function scopeDeleted($query)
+{
+    return $query->where('status', 'deleted');
+}
+
+}
+

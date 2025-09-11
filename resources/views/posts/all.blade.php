@@ -12,7 +12,7 @@
                 <p class="text-sm text-gray-500">Type: {{ ucfirst($post->type) }}</p>
 
                 <!-- Approve Status / Button -->
-                @role('admin')
+                {{-- @role('admin')
                     <div class="mt-2">
                         @if($post->is_approved)
                             <span class="text-green-600 font-bold">✔ Approved</span>
@@ -34,7 +34,7 @@
                             <span class="text-red-600 font-bold">✖ Pending</span>
                         @endif
                     </div>
-                @endrole
+                @endrole --}}
 
                 <!-- Like -->
                 <form action="{{ route('posts.like', $post) }}" method="POST" class="inline mt-2">

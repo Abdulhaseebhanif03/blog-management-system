@@ -28,9 +28,13 @@
             @endisset
 
             <!-- Page Content -->
-            <main>
+              <main>
+            @hasSection('content')
+                @yield('content')
+            @elseif(isset($slot))
                 {{ $slot }}
-            </main>
+            @endif
+        </main>
         </div>
     </body>
 </html>

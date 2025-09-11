@@ -8,13 +8,12 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AdminController;
-use App\Http\Controllers\Auth\PasswordResetLinkController;
 
-Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
-     ->name('password.request');
+// Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
+//      ->name('password.request');
 
-Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])
-     ->name('password.email');
+// Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])
+//      ->name('password.email');
 
 
 
@@ -65,8 +64,12 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     // Admin post management (avoid name clash with author routes)
     Route::get('/admin/posts', [PostController::class, 'index'])->name('posts.index');
-    Route::get('/admin/posts/pending',         [PostController::class, 'pending'])->name('posts.pending');
+    Route::get('/admin/posts/pending', [PostController::class, 'pending'])->name('posts.pending');
     Route::post('/admin/posts/{post}/approve', [PostController::class, 'approve'])->name('posts.approve');
+    // softdelete
+        Route::post('/posts/{post}/delete', [PostController::class, 'softDelete'])->name('posts.softDelete');
+
+
 });
 
 require __DIR__ . '/auth.php';

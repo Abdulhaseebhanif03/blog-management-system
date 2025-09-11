@@ -32,7 +32,7 @@
             <div class="mt-3">
                 <label><input type="checkbox" name="featured" value="1" {{ old('featured', $post->type=='featured' ? 1 : 0) ? 'checked' : '' }}> Featured Post?</label>
             </div>
-            <button type="submit" class="mt-3 bg-blue-500 text-white px-4 py-2 rounded">Update</button>
+            <button type="submit" class="mt-3 bg-blue-500 text-white px-4 py-2 rounded" style="background: fixed #000">Update</button>
         </form>
     </div>
 </x-app-layout>

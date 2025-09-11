@@ -1,62 +1,66 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            All Posts (Admin)
-        </h2>
-    </x-slot>
+        <div class="container mx-auto py-6">
+            <h1 class="text-2xl font-bold mb-4">Manage Posts</h1>
 
-    <div class="py-6">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+            {{-- Success message --}}
+            @if(session('success'))
+                <div class="bg-green-200 text-green-800 p-2 rounded mb-4">
+                    {{ session('success') }}
+                </div>
+            @endif
 
-                @if(session('success'))
-                    <p class="text-green-600 mb-4">{{ session('success') }}</p>
-                @endif
+            {{-- Filter Tabs --}}
+            <div class="flex  gap-3 space-x-4 mb-6 ">
+                <a href="{{ route('posts.index', ['filter' => 'all']) }}"
+                   class="px-4 py-2 rounded {{ $filter === 'all' ? : 'bg-gray-200' }}" style="background: fixed #000; color:  #fff ; padding: 7px 40px;">
+                    All
+                </a>
+                <a href="{{ route('posts.index', ['filter' => 'approved']) }}"
+                   class="px-4 py-2 rounded {{ $filter === 'approved' ?  : 'bg-gray-200' }}" style="background: fixed #000; color: #fff; padding: 7px 40px;">
+                    Approved
+                </a>
+                <a href="{{ route('posts.index', ['filter' => 'deleted']) }}"
+                   class="px-4 py-2 rounded {{ $filter === 'deleted' ?  : 'bg-gray-200' }}" style="background: fixed #000; color: #fff; padding: 7px 40px; ">
+                    Deleted
+                </a>
+            </div>
 
-                <table class="w-full border-collapse border border-gray-300">
-                    <thead>
-                        <tr class="bg-gray-200">
-                            <th class="border px-4 py-2">Title</th>
-                            <th class="border px-4 py-2">Author</th>
-                            <th class="border px-4 py-2">Type</th>
-                            <th class="border px-4 py-2">Approved</th>
-                            <th class="border px-4 py-2">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($posts as $post)
-                        <tr class="border-b">
+            {{-- Posts Table --}}
+            <table class="w-full border">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="border px-4 py-2">Title</th>
+                        <th class="border px-4 py-2">Author</th>
+                        <th class="border px-4 py-2">Category</th>
+                        <th class="border px-4 py-2">Status</th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($posts as $post)
+                        <tr>
                             <td class="border px-4 py-2">{{ $post->title }}</td>
                             <td class="border px-4 py-2">{{ $post->user->name }}</td>
-                            <td class="border px-4 py-2">{{ $post->featured ? 'Featured' : 'Non-Featured' }}</td>
-                            <td class="border px-4 py-2">{{ $post->approved ? '✅' : '❌' }}</td>
-                            <td class="border px-4 py-2 space-x-2">
-
-                                {{-- Approve button --}}
-                                @if(!$post->approved)
-                                    <form action="{{ route('posts.approve', $post) }}" method="POST" style="display:inline;">
-                                        @csrf
-                                        <button type="submit" style="background:black" class="bg-green-500 text-white px-2 py-1 rounded">Approve</button>
-                                    </form>
+                            <td class="border px-4 py-2">{{ $post->category }}</td>
+                            <td class="border px-4 py-2">
+                                @if($post->status === 'approved')
+                                    <span class="text-green-600 font-bold">✔ Approved</span>
+                                @elseif($post->status === 'deleted')
+                                    <span class="text-red-600 font-bold">✖ Deleted</span>
+                                @else
+                                    <span class="text-yellow-600 font-bold">⏳ Pending</span>
                                 @endif
-
-                                {{-- Edit button --}}
-                                <a href="{{ route('posts.edit', $post) }}" style="background:black" class="bg-blue-500 text-white px-2 py-1 rounded">Edit</a>
-
-                                {{-- Delete button --}}
-                                <form action="{{ route('posts.destroy', $post) }}" method="POST" style="display:inline;">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="bg-red-500 text-black px-2 py-1 rounded"
-                                        onclick="return confirm('Are you sure you want to delete this post?')">Delete</button>
-                                </form>
                             </td>
+    
                         </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-
-            </div>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="text-center py-4 px-4">No posts found</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
-    </div>
+    </x-slot>
 </x-app-layout>
